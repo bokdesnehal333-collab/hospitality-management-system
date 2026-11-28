@@ -1,232 +1,96 @@
-# 🏨 Hospitality Management System
+# Hospitality Management System (SQL Project)
 
-A modern **Hospitality Management System** designed to streamline hotel operations, simplify guest management, automate room reservations, and improve overall hospitality services.
+## Project Overview
 
-The application provides a centralized platform for managing hotel rooms, guest information, bookings, payments, staff operations, and administrative activities.
+The **Hospitality Management System** is a MySQL project designed to organize hotel-related information and explore operational data such as customer bookings, reservations, room details, invoices, additional services, payments, and customer satisfaction.
 
-## 📌 Project Overview
+The project uses SQL to create relational tables, insert sample records, and run queries to answer basic business questions.
 
-The Hospitality Management System aims to digitize traditional hotel management processes and provide an efficient, user-friendly solution for hotel administrators and staff.
+## Objectives
 
-It helps hotels manage daily operations, reduce manual paperwork, improve customer experience, and maintain accurate operational records.
+- Store customer and hotel reservation information in a structured database.
+- Track booking channels, room types, and length of stay.
+- Record invoices, additional services, and payment methods.
+- Explore monthly customer activity and payment-related trends.
+- Review customer satisfaction ratings.
 
-## ✨ Key Features
+## Tools Used
 
-### 1. Guest Management
-- Register new guests.
-- Maintain guest profiles and contact details.
-- View guest booking history.
-- Update and manage guest information.
+- **MySQL** – database creation, data storage, and querying
+- **SQL** – table creation, data insertion, joins, aggregations, and analysis
 
-### 2. Room Management
-- Add, update, and delete room details.
-- Manage room categories and pricing.
-- Track room availability.
-- Monitor occupied, vacant, and maintenance rooms.
+## Database
 
-### 3. Reservation Management
-- Book rooms for guests.
-- Check room availability.
-- Modify or cancel reservations.
-- Manage booking dates and durations.
+Database name: `hospitality_management_system`
 
-### 4. Check-in & Check-out
-- Manage guest check-in.
-- Process guest check-out.
-- Track stay duration.
-- Update room occupancy status.
+The SQL script creates the following tables:
 
-### 5. Billing & Payments
-- Generate guest invoices.
-- Calculate room charges.
-- Maintain payment records.
-- Track pending and completed payments.
-
-### 6. Staff Management
-- Maintain employee records.
-- Manage staff roles and responsibilities.
-- Organize hotel workforce information.
-
-
-## 🛠️ Technology Stack
-
-Update these technologies according to your actual implementation.
-
-| Component | Technology |
+| Table | Purpose |
 |---|---|
-| Frontend | HTML, CSS, JavaScript / React |
-| Backend | Python / Node.js / Java |
-| Database | MySQL / MongoDB |
-| Development Environment | VS Code |
-| Version Control | Git & GitHub |
+| `customer` | Customer names, gender, and phone numbers |
+| `Booking` | Booking type, booking date, and customer reference |
+| `Reservation` | Check-in/check-out dates, number of days, and booking/customer references |
+| `Room` | Room number, room type, bed type, occupancy, price, and reservation/customer references |
+| `Address` | Customer address details |
+| `Invoice` | Invoice number, reservation reference, and customer reference |
+| `line` | Services and quantities recorded against invoices/reservations |
+| `Services` | Service names and service costs |
+| `Transactions` | Payment method, payment date, invoice, and customer references |
+| `Satisfaction` | Customer satisfaction level linked to a transaction |
 
-## 📂 Project Structure
+## Analysis Questions
+
+The SQL file includes queries to explore:
+
+1. **Number of customers per month** – counts reservations by check-in month.
+2. **Total sales per month** – attempts to calculate room charges and service charges by payment month.
+3. **Average satisfaction rating per month** – calculates the average satisfaction level by payment month.
+
+These queries use SQL aggregate functions such as `COUNT()`, `SUM()`, and `AVG()`, along with `MONTH()` and `GROUP BY`.
+
+## How to Run the Project
+
+1. Install and open MySQL (for example, MySQL Command Line Client or MySQL Workbench).
+2. Open the file `Hospitality Management System(3).sql`.
+3. Execute the script to create the database, tables, and sample records.
+4. Run the analysis queries at the end of the script.
+5. Explore the tables using queries such as:
+
+```sql
+USE hospitality_management_system;
+
+SHOW TABLES;
+
+SELECT * FROM customer;
+SELECT * FROM Booking;
+SELECT * FROM Reservation;
+```
+
+## Repository Structure
 
 ```text
 Hospitality-Management-System/
 │
-├── frontend/
-│   ├── components/
-│   ├── pages/
-│   ├── styles/
-│   └── assets/
-│
-├── backend/
-│   ├── controllers/
-│   ├── models/
-│   ├── routes/
-│   └── config/
-│
-├── database/
-│   └── database.sql
-│
-├── screenshots/
-│
-├── .env.example
-├── .gitignore
-├── README.md
-└── package.json
+├── Hospitality Management System(3).sql
+└── README.md
 ```
 
-*Note: This is a suggested folder structure. Adjust it to match your actual project.*
+## Notes
 
-## ⚙️ Installation & Setup
+- The script contains sample hotel data dated mainly from 2018.
+- The SQL file includes repeated `INSERT` statements for some initial invoice records. If you execute the script more than once, duplicate records may be inserted unless the tables are cleared or recreated.
+- Before using the monthly sales query for reporting, verify the joins between `Room`, `Reservation`, and `Invoice`. The current query does not explicitly join `Room` to `Reservation`, which can produce an incorrect sales total.
+- The project is a learning and portfolio exercise; the sample data should not be treated as live hotel information.
 
-### Step 1: Clone the Repository
+## Skills Demonstrated
 
-```bash
-git clone https://github.com/your-username/Hospitality-Management-System.git
-```
-
-### Step 2: Navigate to the Project Directory
-
-```bash
-cd Hospitality-Management-System
-```
-
-### Step 3: Install Dependencies
-
-For Node.js:
-
-```bash
-npm install
-```
-
-For Python:
-
-```bash
-pip install -r requirements.txt
-```
-
-### Step 4: Configure Environment Variables
-
-Create a `.env` file in the root directory.
-
-```env
-PORT=5000
-DATABASE_URL=your_database_connection
-SECRET_KEY=your_secret_key
-```
-
-Configure the environment variables according to your database and backend setup.
-
-### Step 5: Run the Application
-
-For Node.js:
-
-```bash
-npm run dev
-```
-
-Or:
-
-```bash
-npm start
-```
-
-For Python:
-
-```bash
-python app.py
-```
-
-## 👥 User Roles
-
-| User Role | Responsibilities |
-|---|---|
-| Administrator | Manage hotel operations, rooms, bookings, and staff |
-| Receptionist | Handle guest registration, reservations, check-in, and check-out |
-| Manager | Monitor hotel performance, revenue, and reports |
-| Housekeeping Staff | Update room cleaning and maintenance status |
-| Guest | Make reservations and access booking information |
-
-*Roles depend on the features implemented in the application.*
-
-## 🔐 Security Features
-
-- Secure user authentication.
-- Role-based access control.
-- Protected guest information.
-- Secure database connectivity.
-- Environment variables for sensitive credentials.
-- Input validation and error handling.
-
-## 🚀 Future Enhancements
-
-- Online hotel booking system.
-- Integration with payment gateways.
-- AI-based room pricing recommendations.
-- Customer feedback and review management.
-- Automated booking confirmation emails.
-- Multi-property hotel management.
-- Mobile application integration.
-- Business intelligence and revenue analytics.
-
-## 📸 Application Screenshots
-
-Add screenshots of your actual application:
-
-```markdown
-![Dashboard](screenshots/dashboard.png)
-
-![Room Management](screenshots/rooms.png)
-
-![Booking Management](screenshots/bookings.png)
-
-![Guest Management](screenshots/guests.png)
-```
-
-## 🎯 Project Objectives
-
-1. Automate hotel management operations.
-2. Simplify room reservation and allocation.
-3. Improve guest experience and satisfaction.
-4. Maintain accurate booking and payment records.
-5. Improve hotel staff productivity.
-6. Provide centralized operational management.
-
-## 🤝 Contribution
-
-Contributions are welcome!
-
-1. Fork this repository.
-2. Create a new feature branch.
-3. Commit your changes.
-4. Push the branch.
-5. Submit a Pull Request.
-
-## 📄 License
-
-This project is developed for educational and demonstration purposes. An open-source license can be added when the project is ready for public distribution.
+- Relational database and table creation
+- SQL data insertion and retrieval
+- Aggregate functions: `COUNT()`, `SUM()`, and `AVG()`
+- Grouping and sorting data
+- Working with dates using `MONTH()`
+- Querying data across multiple tables
 
 ---
 
-**Developed by:** Aman Khapre
-
-**Project Name:** Hospitality Management System
-
-**Category:** Hotel Management / Hospitality Technology
-
-**GitHub:** [Your GitHub Profile](https://github.com/your-username)
-
-⭐ If you find this project useful, don't forget to star the repository!
+*Created as a SQL learning project to explore hotel booking, reservation, billing, payment, and customer satisfaction data.*
