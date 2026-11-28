@@ -1,39 +1,74 @@
-# 🏥 Hospital Management System
+# 🏨 Hospitality Management System
 
-A comprehensive **Hospital Management System (HMS)** designed to simplify and digitize hospital operations, improve patient management, and streamline administrative workflows. The system provides an organized platform for managing patient records, doctor information, appointments, medical records, and hospital administration.
+A modern **Hospitality Management System** designed to streamline hotel operations, simplify guest management, automate room reservations, and improve overall hospitality services.
+
+The application provides a centralized platform for managing hotel rooms, guest information, bookings, payments, staff operations, and administrative activities.
 
 ## 📌 Project Overview
 
-The Hospital Management System aims to reduce manual paperwork, improve operational efficiency, and provide centralized access to essential hospital information.
+The Hospitality Management System aims to digitize traditional hotel management processes and provide an efficient, user-friendly solution for hotel administrators and staff.
 
-It helps administrators, doctors, and hospital staff manage day-to-day activities through a structured and user-friendly application.
+It helps hotels manage daily operations, reduce manual paperwork, improve customer experience, and maintain accurate operational records.
 
 ## ✨ Key Features
 
-- **Patient Management** – Register, update, view, and manage patient information.
-- **Doctor Management** – Maintain doctor profiles, specializations, and availability.
-- **Appointment Management** – Schedule, update, and manage patient appointments.
-- **Medical Records** – Maintain patient medical histories and treatment details.
-- **User Authentication** – Secure login and access management.
-- **Dashboard** – View important hospital information and operational statistics.
-- **Administrative Management** – Manage hospital activities and records efficiently.
+### 1. Guest Management
+- Register new guests.
+- Maintain guest profiles and contact details.
+- View guest booking history.
+- Update and manage guest information.
+
+### 2. Room Management
+- Add, update, and delete room details.
+- Manage room categories and pricing.
+- Track room availability.
+- Monitor occupied, vacant, and maintenance rooms.
+
+### 3. Reservation Management
+- Book rooms for guests.
+- Check room availability.
+- Modify or cancel reservations.
+- Manage booking dates and durations.
+
+### 4. Check-in & Check-out
+- Manage guest check-in.
+- Process guest check-out.
+- Track stay duration.
+- Update room occupancy status.
+
+### 5. Billing & Payments
+- Generate guest invoices.
+- Calculate room charges.
+- Maintain payment records.
+- Track pending and completed payments.
+
+### 6. Staff Management
+- Maintain employee records.
+- Manage staff roles and responsibilities.
+- Organize hotel workforce information.
+
+### 7. Dashboard & Reports
+- View total rooms and occupancy.
+- Monitor reservations.
+- Track revenue and payments.
+- Generate operational reports.
 
 ## 🛠️ Technology Stack
 
-Update this section according to the technologies used in your implementation.
+Update these technologies according to your actual implementation.
 
 | Component | Technology |
 |---|---|
 | Frontend | HTML, CSS, JavaScript / React |
 | Backend | Python / Node.js / Java |
 | Database | MySQL / MongoDB |
-| Development Tools | VS Code / PyCharm |
+| Development Environment | VS Code |
 | Version Control | Git & GitHub |
 
 ## 📂 Project Structure
 
 ```text
-Hospital-Management-System/
+Hospitality-Management-System/
 │
 ├── frontend/
 │   ├── components/
@@ -45,7 +80,7 @@ Hospital-Management-System/
 │   ├── controllers/
 │   ├── models/
 │   ├── routes/
-│   └── server/
+│   └── config/
 │
 ├── database/
 │   └── database.sql
@@ -55,50 +90,64 @@ Hospital-Management-System/
 ├── .env.example
 ├── .gitignore
 ├── README.md
-└── requirements.txt
+└── package.json
 ```
 
-*The above structure is a suggested structure. Modify it to match your actual project.*
+*Note: This is a suggested folder structure. Adjust it to match your actual project.*
 
-## ⚙️ Installation and Setup
+## ⚙️ Installation & Setup
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/Hospital-Management-System.git
+git clone https://github.com/your-username/Hospitality-Management-System.git
 ```
 
-### 2. Navigate to the Project Directory
+### Step 2: Navigate to the Project Directory
 
 ```bash
-cd Hospital-Management-System
+cd Hospitality-Management-System
 ```
 
-### 3. Install Dependencies
+### Step 3: Install Dependencies
 
-For Python projects:
-
-```bash
-pip install -r requirements.txt
-```
-
-For Node.js projects:
+For Node.js:
 
 ```bash
 npm install
 ```
 
-### 4. Configure Environment Variables
+For Python:
 
-Create a `.env` file and configure the required database credentials and application settings.
+```bash
+pip install -r requirements.txt
+```
+
+### Step 4: Configure Environment Variables
+
+Create a `.env` file in the root directory.
 
 ```env
-DATABASE_URL=your_database_connection
 PORT=5000
+DATABASE_URL=your_database_connection
 SECRET_KEY=your_secret_key
 ```
 
-### 5. Run the Application
+Configure the environment variables according to your database and backend setup.
+
+### Step 5: Run the Application
+
+For Node.js:
+
+```bash
+npm run dev
+```
+
+Or:
+
+```bash
+npm start
+```
 
 For Python:
 
@@ -106,83 +155,83 @@ For Python:
 python app.py
 ```
 
-For Node.js:
-
-```bash
-npm start
-```
-
-Follow the terminal instructions to access the application.
-
 ## 👥 User Roles
 
-| Role | Responsibilities |
+| User Role | Responsibilities |
 |---|---|
-| Administrator | Manage hospital operations, doctors, patients, and staff |
-| Doctor | Access patient information and manage medical records |
-| Receptionist | Register patients and manage appointments |
-| Patient | View personal information and appointment details |
+| Administrator | Manage hotel operations, rooms, bookings, and staff |
+| Receptionist | Handle guest registration, reservations, check-in, and check-out |
+| Manager | Monitor hotel performance, revenue, and reports |
+| Housekeeping Staff | Update room cleaning and maintenance status |
+| Guest | Make reservations and access booking information |
 
-*User roles depend on the implemented functionality.*
+*Roles depend on the features implemented in the application.*
 
 ## 🔐 Security Features
 
-- Authentication and authorization.
+- Secure user authentication.
 - Role-based access control.
-- Protected patient information.
+- Protected guest information.
 - Secure database connectivity.
-- Environment-based configuration for sensitive credentials.
+- Environment variables for sensitive credentials.
+- Input validation and error handling.
 
 ## 🚀 Future Enhancements
 
-- Online appointment booking.
-- Electronic health records (EHR).
-- Online billing and payment integration.
-- Pharmacy and inventory management.
-- Laboratory management.
-- AI-powered patient analytics.
-- Automated appointment notifications.
-- Telemedicine integration.
+- Online hotel booking system.
+- Integration with payment gateways.
+- AI-based room pricing recommendations.
+- Customer feedback and review management.
+- Automated booking confirmation emails.
+- Multi-property hotel management.
+- Mobile application integration.
+- Business intelligence and revenue analytics.
 
-## 📸 Screenshots
+## 📸 Application Screenshots
 
-Add screenshots of your application here to demonstrate its interface and functionality.
+Add screenshots of your actual application:
 
 ```markdown
 ![Dashboard](screenshots/dashboard.png)
-![Patient Management](screenshots/patients.png)
-![Appointment Management](screenshots/appointments.png)
+
+![Room Management](screenshots/rooms.png)
+
+![Booking Management](screenshots/bookings.png)
+
+![Guest Management](screenshots/guests.png)
 ```
 
 ## 🎯 Project Objectives
 
-1. Digitize hospital management operations.
-2. Improve patient record management.
-3. Reduce administrative workload.
-4. Enhance appointment scheduling.
-5. Improve accessibility and accuracy of hospital information.
-6. Provide a centralized hospital management platform.
+1. Automate hotel management operations.
+2. Simplify room reservation and allocation.
+3. Improve guest experience and satisfaction.
+4. Maintain accurate booking and payment records.
+5. Improve hotel staff productivity.
+6. Provide centralized operational management.
 
 ## 🤝 Contribution
 
 Contributions are welcome!
 
-1. Fork the repository.
-2. Create a new branch.
-3. Make your changes.
-4. Commit your changes.
+1. Fork this repository.
+2. Create a new feature branch.
+3. Commit your changes.
+4. Push the branch.
 5. Submit a Pull Request.
 
 ## 📄 License
 
-This project is developed for educational and demonstration purposes. A suitable open-source license can be added when the project is ready for public distribution.
+This project is developed for educational and demonstration purposes. An open-source license can be added when the project is ready for public distribution.
 
 ---
 
 **Developed by:** Aman Khapre
 
-**Project:** Hospital Management System
+**Project Name:** Hospitality Management System
+
+**Category:** Hotel Management / Hospitality Technology
 
 **GitHub:** [Your GitHub Profile](https://github.com/your-username)
 
-⭐ If you find this project useful, consider giving it a star!
+⭐ If you find this project useful, don't forget to star the repository!
