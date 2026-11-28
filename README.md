@@ -47,11 +47,6 @@ It helps hotels manage daily operations, reduce manual paperwork, improve custom
 - Manage staff roles and responsibilities.
 - Organize hotel workforce information.
 
-### 7. Dashboard & Reports
-- View total rooms and occupancy.
-- Monitor reservations.
-- Track revenue and payments.
-- Generate operational reports.
 
 ## 🛠️ Technology Stack
 
